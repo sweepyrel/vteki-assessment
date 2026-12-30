@@ -1,8 +1,6 @@
 
-from datetime import datetime
-
 from database import get_connection
-from features import generate_features
+from features import generate_features, parse_timestamp
 from scoring import calculate_risk_score
 
 
@@ -12,7 +10,7 @@ def get_customer_detail(customer_id, as_of):
     Hanya aktivitas sebelum waktu as_of yang ditampilkan.
     """
 
-    cutoff = datetime.fromisoformat(as_of)
+    cutoff = parse_timestamp(as_of, "as_of")
 
     features = generate_features(as_of)
 
@@ -60,7 +58,7 @@ def get_customer_detail(customer_id, as_of):
                 "login_status": login_status
             }
             for event_id, device_id, timestamp, login_status in login_events
-            if datetime.fromisoformat(timestamp) < cutoff
+            if parse_timestamp(timestamp, "timestamp") < cutoff
         ]
 
         transaction_evidence = [
@@ -70,7 +68,7 @@ def get_customer_detail(customer_id, as_of):
                 "amount": amount
             }
             for transaction_id, timestamp, amount in transactions
-            if datetime.fromisoformat(timestamp) < cutoff
+            if parse_timestamp(timestamp, "timestamp") < cutoff
         ]
 
     finally:
