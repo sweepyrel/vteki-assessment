@@ -11,7 +11,7 @@ def get_connection():
 
     connection = sqlite3.connect(DB_PATH)
 
-    # Mengaktifkan pemeriksaan foreign key
+    # Enable foreign key validation.
     connection.execute("PRAGMA foreign_keys = ON")
 
     return connection
@@ -25,7 +25,9 @@ def create_tables():
             CREATE TABLE IF NOT EXISTS customers (
                 customer_id TEXT PRIMARY KEY,
                 registration_date TEXT,
-                status TEXT
+                status TEXT,
+                legacy_blocked INTEGER NOT NULL DEFAULT 0
+                    CHECK (legacy_blocked IN (0, 1))
             );
 
             CREATE TABLE IF NOT EXISTS devices (
@@ -62,6 +64,20 @@ def create_tables():
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
         """)
+
+        # Migrate existing databases that do not have legacy_blocked.
+        customer_columns = {
+            row[1]
+            for row in connection.execute(
+                "PRAGMA table_info(customers)"
+            ).fetchall()
+        }
+
+        if "legacy_blocked" not in customer_columns:
+            connection.execute("""
+                ALTER TABLE customers
+                ADD COLUMN legacy_blocked INTEGER NOT NULL DEFAULT 0
+            """)
 
         connection.commit()
 

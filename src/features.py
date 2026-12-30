@@ -1,22 +1,56 @@
 
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import defaultdict
+import math
 
 from database import get_connection
 
 
-def generate_features(as_of):
+def parse_timestamp(value, field_name):
     """
-    Menghitung customer features berdasarkan data sebelum waktu as_of.
+    Parse ISO timestamp and normalize it to UTC.
+
+    Naive timestamps are interpreted as UTC.
     """
 
-    cutoff = datetime.fromisoformat(as_of)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Invalid timestamp in {field_name}.")
+
+    try:
+        parsed = datetime.fromisoformat(
+            value.strip().replace("Z", "+00:00")
+        )
+    except ValueError:
+        raise ValueError(
+            f"Invalid timestamp format in {field_name}: {value}"
+        )
+
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+
+    return parsed.astimezone(timezone.utc)
+
+
+def generate_features(as_of):
+    """
+    Generate point-in-time customer features.
+
+    Only events strictly before the as_of timestamp are included.
+    Customers registered after as_of are excluded.
+    Naive timestamps are interpreted as UTC.
+    """
+
+    cutoff = parse_timestamp(as_of, "as_of")
 
     connection = get_connection()
 
     try:
         customers = connection.execute(
-            "SELECT customer_id, registration_date FROM customers"
+            """
+            SELECT customer_id, registration_date
+            FROM customers
+            ORDER BY customer_id
+            """
         ).fetchall()
 
         login_events = connection.execute(
@@ -33,46 +67,89 @@ def generate_features(as_of):
             """
         ).fetchall()
 
+        customer_registration = {}
+
+        for customer_id, registration_date in customers:
+            registration_time = parse_timestamp(
+                registration_date,
+                f"registration_date for {customer_id}"
+            )
+
+            customer_registration[customer_id] = registration_time
+
+        # Exclude customers who did not exist at the cutoff.
+        eligible_customers = {
+            customer_id: registration_time
+            for customer_id, registration_time
+            in customer_registration.items()
+            if registration_time <= cutoff
+        }
+
         customer_devices = defaultdict(set)
         failed_logins = defaultdict(int)
         transaction_counts = defaultdict(int)
         transaction_amounts = defaultdict(float)
 
-        # Memproses login events sebelum cutoff
+        # Process login events strictly before cutoff.
         for customer_id, device_id, timestamp, login_status in login_events:
-            event_time = datetime.fromisoformat(timestamp)
+            event_time = parse_timestamp(
+                timestamp,
+                "login event timestamp"
+            )
 
             if event_time >= cutoff:
                 continue
+
+            if customer_id not in eligible_customers:
+                continue
+
+            if not device_id:
+                raise ValueError(
+                    f"Invalid device_id in login event for {customer_id}."
+                )
 
             customer_devices[customer_id].add(device_id)
 
             if login_status == "failed":
                 failed_logins[customer_id] += 1
 
-        # Memproses transaksi sebelum cutoff
+        # Process transactions strictly before cutoff.
         for customer_id, timestamp, amount in transactions:
-            transaction_time = datetime.fromisoformat(timestamp)
+            transaction_time = parse_timestamp(
+                timestamp,
+                "transaction timestamp"
+            )
 
             if transaction_time >= cutoff:
                 continue
 
+            if customer_id not in eligible_customers:
+                continue
+
+            if (
+                isinstance(amount, bool)
+                or not isinstance(amount, (int, float))
+                or not math.isfinite(amount)
+                or amount < 0
+            ):
+                raise ValueError(
+                    f"Invalid transaction amount for {customer_id}."
+                )
+
             transaction_counts[customer_id] += 1
             transaction_amounts[customer_id] += amount
 
-        # Menghubungkan perangkat dengan customer yang menggunakannya
+        # Map devices to eligible customers.
         device_customers = defaultdict(set)
 
         for customer_id, devices in customer_devices.items():
             for device_id in devices:
                 device_customers[device_id].add(customer_id)
 
-        # Menghitung features setiap customer
+        # Generate customer features.
         features = []
 
-        for customer_id, registration_date in customers:
-            registration_time = datetime.fromisoformat(registration_date)
-
+        for customer_id, registration_time in eligible_customers.items():
             account_age_days = (
                 cutoff.date() - registration_time.date()
             ).days
@@ -81,7 +158,6 @@ def generate_features(as_of):
                 customer_devices[customer_id]
             )
 
-            # Mengumpulkan akun lain yang berbagi perangkat
             other_customers = set()
 
             for device_id in customer_devices[customer_id]:
