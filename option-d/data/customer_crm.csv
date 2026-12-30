@@ -1,0 +1,5 @@
+﻿customer_id,name,email,phone,nik,notes
+C001,Andi Pratama,andi@example.test,081234567890,3174010101900001,"Customer requested an update"
+C002,Bunga Sari,bunga@example.test,081298765432,,"Please contact me at bunga.alt@example.test"
+C003,Citra Dewi,citra@example.test,081355566677,,"Prefers email communication"
+C004,Deni Saputra,deni@example.test,081377788899,,"No additional information"

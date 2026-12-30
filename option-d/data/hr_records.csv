@@ -1,0 +1,5 @@
+﻿employee_id,full_name,work_email,phone,department,notes
+E001,Raka Putra,raka@example.test,081211112222,Finance,"Finance analyst"
+E002,Sinta Lestari,sinta@example.test,081233334444,HR,"Emergency contact: 081299998888"
+E003,Arman Wijaya,arman@example.test,081255556666,IT,"Temporary contractor"
+E004,Nadia Putri,nadia@example.test,081277778888,HR,""

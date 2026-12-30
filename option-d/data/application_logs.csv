@@ -1,0 +1,5 @@
+﻿event_id,user_ref,event_type,details,created_at
+LOG-001,U001,login,"Successful login",2026-12-01
+LOG-002,U002,comment,"Contact user at user.alt@example.test",2026-12-02
+LOG-003,U003,access,"Access denied",2026-12-03
+LOG-004,U004,update,"Reference 1234567890123456",2026-12-04

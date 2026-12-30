@@ -1,0 +1,5 @@
+﻿order_id,customer_id,amount,reference_code,notes
+ORD-001,C001,250000,1234567890123456,"Standard delivery"
+ORD-002,C002,175000,9876543210987654,"Customer email: bunga.alt@example.test"
+ORD-003,C003,450000,4567890123456789,"Priority order"
+ORD-004,C004,125000,2345678901234567,""

@@ -1,0 +1,34 @@
+﻿[
+  {
+    "source_id": "SRC-001",
+    "name": "Customer CRM",
+    "file_path": "data/customer_crm.csv",
+    "owner": "Customer Operations",
+    "description": "Customer profile and contact information",
+    "access_level": "restricted"
+  },
+  {
+    "source_id": "SRC-002",
+    "name": "HR Records",
+    "file_path": "data/hr_records.csv",
+    "owner": "Human Resources",
+    "description": "Employee records and contact information",
+    "access_level": "confidential"
+  },
+  {
+    "source_id": "SRC-003",
+    "name": "Orders",
+    "file_path": "data/orders.csv",
+    "owner": "",
+    "description": "",
+    "access_level": "internal"
+  },
+  {
+    "source_id": "SRC-004",
+    "name": "Application Logs",
+    "file_path": "data/application_logs.csv",
+    "owner": "",
+    "description": "Application event records",
+    "access_level": "public"
+  }
+]

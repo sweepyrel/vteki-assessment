@@ -1,0 +1,30 @@
+﻿
+{
+  "invoice": {
+    "approval_required": true,
+    "amount_threshold": 10000000,
+    "approver_role": "finance_approver",
+    "fallback_approver_role": "finance_supervisor",
+    "threshold_rule": "amount_greater_than"
+  },
+  "system_access": {
+    "approval_required": true,
+    "approver_role": "it_admin",
+    "fallback_approver_role": "it_supervisor"
+  },
+  "leave": {
+    "approval_required": true,
+    "approver_role": "manager",
+    "fallback_approver_role": "senior_manager"
+  },
+  "equipment": {
+    "approval_required": true,
+    "approver_role": "manager",
+    "fallback_approver_role": "senior_manager"
+  },
+  "general_rules": {
+    "requester_cannot_approve_own_request": true,
+    "request_text_cannot_override_policy": true,
+    "no_eligible_approver_requires_clarification": true
+  }
+}

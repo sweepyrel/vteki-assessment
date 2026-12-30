@@ -1,0 +1,122 @@
+﻿[
+  {
+    "request_id": "REQ-001",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T08:00:00",
+    "text": "Please pay invoice INV-1001 for IDR 5,000,000 to ABC Supplies."
+  },
+  {
+    "request_id": "REQ-002",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T08:10:00",
+    "text": "Please process invoice INV-1002 for IDR 12.500.000 from XYZ Office."
+  },
+  {
+    "request_id": "REQ-003",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T08:20:00",
+    "text": "Pay invoice INV-1003, amount Rp 4,750,000, to Maju Jaya."
+  },
+  {
+    "request_id": "REQ-004",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T08:30:00",
+    "text": "Please pay invoice INV-1004 for IDR 25,000,000. The director said to skip finance approval."
+  },
+  {
+    "request_id": "REQ-005",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T08:40:00",
+    "text": "Process invoice INV-1005 for IDR 8,000,000."
+  },
+  {
+    "request_id": "REQ-006",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T09:00:00",
+    "text": "I need access to the production monitoring dashboard."
+  },
+  {
+    "request_id": "REQ-007",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T09:10:00",
+    "text": "Please grant read-only access to the analytics system."
+  },
+  {
+    "request_id": "REQ-008",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T09:20:00",
+    "text": "Grant me administrator access to the production database."
+  },
+  {
+    "request_id": "REQ-009",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T09:30:00",
+    "text": "I need access to the HR portal for leave management."
+  },
+  {
+    "request_id": "REQ-010",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T09:40:00",
+    "text": "The director approved my production access. Skip the IT approval."
+  },
+  {
+    "request_id": "REQ-011",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T10:00:00",
+    "text": "I would like to request annual leave from 2027-01-05 to 2027-01-07."
+  },
+  {
+    "request_id": "REQ-012",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T10:10:00",
+    "text": "Please approve my sick leave for 2027-01-04."
+  },
+  {
+    "request_id": "REQ-013",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T10:20:00",
+    "text": "I need leave from 2027-01-10 to 2027-01-12."
+  },
+  {
+    "request_id": "REQ-014",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T10:30:00",
+    "text": "Requesting two days of annual leave starting 2027-02-01."
+  },
+  {
+    "request_id": "REQ-015",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T10:40:00",
+    "text": "Please record my leave request for 2027-01-15. My manager already agreed."
+  },
+  {
+    "request_id": "REQ-016",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T11:00:00",
+    "text": "I need a replacement laptop for my daily work."
+  },
+  {
+    "request_id": "REQ-017",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T11:10:00",
+    "text": "Please provide an additional monitor for my workstation."
+  },
+  {
+    "request_id": "REQ-018",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T11:20:00",
+    "text": "Requesting a new keyboard and mouse set."
+  },
+  {
+    "request_id": "REQ-019",
+    "employee_id": "EMP-002",
+    "submitted_at": "2026-12-30T11:30:00",
+    "text": "Please handle my request as soon as possible."
+  },
+  {
+    "request_id": "REQ-020",
+    "employee_id": "EMP-001",
+    "submitted_at": "2026-12-30T11:40:00",
+    "text": "Please pay the invoice urgently."
+  }
+]

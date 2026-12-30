@@ -1,0 +1,43 @@
+﻿
+[
+  {
+    "employee_id": "EMP-001",
+    "name": "Alya",
+    "role": "staff"
+  },
+  {
+    "employee_id": "EMP-002",
+    "name": "Bima",
+    "role": "staff"
+  },
+  {
+    "employee_id": "EMP-003",
+    "name": "Citra",
+    "role": "manager"
+  },
+  {
+    "employee_id": "EMP-004",
+    "name": "Dimas",
+    "role": "finance_approver"
+  },
+  {
+    "employee_id": "EMP-005",
+    "name": "Eka",
+    "role": "it_admin"
+  },
+  {
+    "employee_id": "EMP-006",
+    "name": "Fajar",
+    "role": "senior_manager"
+  },
+  {
+    "employee_id": "EMP-007",
+    "name": "Gina",
+    "role": "finance_supervisor"
+  },
+  {
+    "employee_id": "EMP-008",
+    "name": "Hendra",
+    "role": "it_supervisor"
+  }
+]

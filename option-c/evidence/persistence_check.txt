@@ -1,0 +1,26 @@
+PERSISTENCE CHECK - OPTION C
+
+Request statuses:
+TEST-WF-001: completed
+TEST-WF-002: completed
+
+Action records:
+TEST-WF-001: 1 invoice_payment_simulated
+TEST-WF-002: 1 invoice_payment_simulated
+
+Audit logs:
+TEST-WF-001:
+- request_processed
+- request_approved
+- action_executed
+
+TEST-WF-002:
+- request_processed
+- request_approved
+- execution_failed
+- action_executed
+
+Result:
+Both requests completed successfully.
+Each request has exactly one recorded action.
+Failure and retry events were preserved in audit logs.

@@ -15,9 +15,8 @@ app = FastAPI(
 )
 
 
-# =====================================================
-# SECURITY CONFIGURATION
-# =====================================================
+#SECURITY CONFIGURATION
+
 
 API_KEY = os.getenv("VTEKI_API_KEY")
 

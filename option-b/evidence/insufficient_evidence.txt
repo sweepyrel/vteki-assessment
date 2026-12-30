@@ -1,0 +1,8 @@
+=== INSUFFICIENT EVIDENCE TEST ===
+Role: Compliance Officer
+Question: What is the company's policy on employee international business travel?
+
+Result:
+Sorry, I couldn't find enough information.
+
+I couldn't find relevant evidence in the documents available to your current role. Please try a more specific question.
